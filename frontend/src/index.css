@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* ─── Sentinel QA Design Tokens ─────────────────── */
+@theme {
+  --color-navy: #0F172A;
+  --color-navy-light: #1E293B;
+  --color-navy-lighter: #334155;
+  --color-blue: #2563EB;
+  --color-blue-light: #3B82F6;
+  --color-blue-dark: #1D4ED8;
+  --color-green: #10B981;
+  --color-green-light: #34D399;
+  --color-amber: #F59E0B;
+  --color-amber-light: #FBBF24;
+  --color-red: #EF4444;
+  --color-red-light: #F87171;
+  --color-surface: #F8FAFC;
+  --color-surface-dark: #0B1220;
+  --color-border: #E2E8F0;
+  --color-border-dark: #1E293B;
+  --color-text: #0F172A;
+  --color-text-muted: #64748B;
+  --color-text-dark: #F1F5F9;
+  --color-text-dark-muted: #94A3B8;
+}
+
+/* ─── Global Base ───────────────────────────────── */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Make all interactive elements show pointer cursor */
+  button, 
+  a, 
+  select, 
+  [role="button"], 
+  input[type="submit"], 
+  input[type="button"], 
+  input[type="reset"], 
+  input[type="checkbox"], 
+  input[type="radio"],
+  label {
+    cursor: pointer;
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-lighter);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-blue);
+}

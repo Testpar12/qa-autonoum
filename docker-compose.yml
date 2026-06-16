@@ -1,0 +1,32 @@
+services:
+  sentinel-qa-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    network_mode: host
+    security_opt:
+      - apparmor:unconfined
+    restart: unless-stopped
+
+  sentinel-qa-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    network_mode: host
+    security_opt:
+      - apparmor:unconfined
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:latest
+    network_mode: host
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - sentinel_qa_mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  sentinel_qa_mongo_data:

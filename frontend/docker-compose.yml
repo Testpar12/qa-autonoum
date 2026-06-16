@@ -1,0 +1,9 @@
+services:
+  sentinel-qa-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    security_opt:
+      - apparmor:unconfined
+    restart: unless-stopped
